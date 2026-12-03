@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Fixed duplicate entries appearing in the Input Actions Editor binding path search for some devices, such as Mouse and XR controllers. [UUM-160646](https://issuetracker.unity3d.com/product/unity/issues/guid/UUM-160646)
 - Fixed compilation error CS0117 (`'InputSystem' does not contain a definition for 'remoteConnection'`) in non-development Player builds when the `UNITY_INCLUDE_TESTS` scripting define symbol is set.
 - Fixed closed Input Device Debugger windows staying in memory until the next domain reload. [ISX-3179]
+- Fixed XR HMD device regeneration not copying the `canRunInBackground` parameter from its base layout, causing the XR app view to become locked to the tracking origin and frozen in place when the application regained focus after the headset went to sleep or a system menu was opened. [UUM-139700](https://issuetracker.unity3d.com/product/unity/issues/guid/UUM-139700)
 
 ## [1.20.1] - 2026-10-05
 
