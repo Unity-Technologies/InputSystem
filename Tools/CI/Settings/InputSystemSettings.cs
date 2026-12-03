@@ -69,11 +69,11 @@ public class InputSystemSettings : AnnotatedSettingsBase
             InputSystemPackageName,
             new PackageOptions()
             {
-                // 6000.7 CI is disabled for now. This caps the editor versions the whole cookbook
-                // generates jobs for: both Wrench's own jobs (Validate, Preview APV, promotion, ...)
-                // and the custom recipes in Recipes/, which iterate the package's editor list.
-                // Raise or clear this to bring 6000.7 back.
-                MaximumEditorVersion = "6000.6",
+                // 6000.6 is no longer supported and 6000.7 CI is disabled for now. This caps the editor
+                // versions the whole cookbook generates jobs for: both Wrench's own jobs (Validate,
+                // Preview APV, promotion, ...) and the custom recipes in Recipes/, which iterate the
+                // package's editor list. Raise or clear this to bring 6000.7 back.
+                MaximumEditorVersion = "6000.3",
                 ReleaseOptions = new ReleaseOptions() { IsReleasing = true },
                 ValidationOptions = new ValidationOptions()
                 {
@@ -129,13 +129,6 @@ public class InputSystemSettings : AnnotatedSettingsBase
         InputSystemPackage.DependantsToIgnoreInPreviewApv = new Dictionary<Editor, ISet<string>>()
         {
             {
-                new Editor("6000.6",  ""),
-                new HashSet<string>()
-                {
-                    "com.unity.charactercontroller"
-                }
-            },
-            {
                 new Editor("6000.7",  ""),
                 new HashSet<string>()
                 {
@@ -168,13 +161,9 @@ public class InputSystemSettings : AnnotatedSettingsBase
                 = new EditorPlatform(EditorPlatformType.Win10,
                 new Agent("package-ci/win10:v4", FlavorType.BuildLarge, ResourceType.Vm));
 
-            // Unity 6.6+ defaults to MacOs13Arm in Wrench 2.12.0 — don't override it back to Intel.
-            if (unityEditor.Version.Version != "6000.6" && unityEditor.Version.Version != "6000.7")
-            {
-                unityEditor.EditorPlatforms.Items[EditorPlatformType.MacOs13]
-                    = new EditorPlatform(EditorPlatformType.MacOs13,
-                    new Agent("package-ci/macos-13:v4", FlavorType.BuildExtraLarge, ResourceType.VmOsx));
-            }
+            unityEditor.EditorPlatforms.Items[EditorPlatformType.MacOs13]
+                = new EditorPlatform(EditorPlatformType.MacOs13,
+                new Agent("package-ci/macos-13:v4", FlavorType.BuildExtraLarge, ResourceType.VmOsx));
 
             unityEditor.EditorPlatforms.Items[EditorPlatformType.Ubuntu2204]
                 = new EditorPlatform(EditorPlatformType.Ubuntu2204,

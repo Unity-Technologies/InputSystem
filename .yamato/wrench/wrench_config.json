@@ -21,15 +21,12 @@
       },
       "InternalOnly": false,
       "NeverPublish": false,
-      "MaxEditorVersion": "6000.6",
+      "MaxEditorVersion": "6000.3",
       "coverageEnabled": true,
       "coverageCommands": [
         "generateAdditionalMetrics;generateHtmlReport;assemblyFilters:ASSEMBLY_NAME;"
       ],
       "dependantsToIgnoreInPreviewApv": {
-        "6000.6": [
-          "com.unity.charactercontroller"
-        ],
         "6000.7": [
           "com.unity.charactercontroller"
         ]
