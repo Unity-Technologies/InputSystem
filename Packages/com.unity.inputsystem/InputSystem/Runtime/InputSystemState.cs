@@ -5,7 +5,7 @@ using UnityEngine.InputSystem.Utilities;
 
 namespace UnityEngine.InputSystem
 {
-#if DEBUG
+#if UNITY_EDITOR || UNITY_INCLUDE_TESTS
     /// <summary>
     /// Snapshot of the state used by the input system.
     /// </summary>
@@ -29,5 +29,5 @@ namespace UnityEngine.InputSystem
         [NonSerialized] public ISavedState touchState;
         [NonSerialized] public ISavedState inputUserState;
     }
-#endif
+#endif // UNITY_EDITOR || UNITY_INCLUDE_TESTS
 }
