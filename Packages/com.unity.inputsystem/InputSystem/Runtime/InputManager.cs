@@ -4522,7 +4522,7 @@ namespace UnityEngine.InputSystem
 
         // Stuff everything that we want to survive a domain reload into
         // a m_SerializedState.
-        #if DEBUG
+        #if UNITY_EDITOR || UNITY_INCLUDE_TESTS
         [Serializable]
         internal struct DeviceState
         {
@@ -4836,6 +4836,6 @@ namespace UnityEngine.InputSystem
             return true;
         }
 
-#endif // DEBUG
+#endif // UNITY_EDITOR || UNITY_INCLUDE_TESTS
     }
 }

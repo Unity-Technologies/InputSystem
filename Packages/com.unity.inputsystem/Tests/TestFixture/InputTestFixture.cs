@@ -109,7 +109,7 @@ namespace UnityEngine.InputSystem
                 runtime = new InputTestRuntime();
 
                 // Push current input system state on stack.
-#if DEVELOPMENT_BUILD || UNITY_EDITOR
+#if UNITY_EDITOR || UNITY_INCLUDE_TESTS
                 m_StateManager.SaveAndReset(false, runtime);
 #endif
                 // Override the editor messing with logic like canRunInBackground and focus and
@@ -192,7 +192,7 @@ namespace UnityEngine.InputSystem
 
             try
             {
-#if DEVELOPMENT_BUILD || UNITY_EDITOR
+#if UNITY_EDITOR || UNITY_INCLUDE_TESTS
                 m_StateManager.Restore();
 #endif
                 runtime.Dispose();

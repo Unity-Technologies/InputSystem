@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased] - yyyy-mm-dd
 
+### Fixed
+
+- Fixed compilation error CS0246 (`The type or namespace name 'InputSystemState' could not be found`) in non-development Player builds that include test assemblies with the `UNITY_INCLUDE_TESTS` scripting define symbol set. The 1.20.2 fix for the related CS0117 `remoteConnection` error didn't cover the test framework assembly.
 
 
 ## [1.20.2] - 2026-12-03
